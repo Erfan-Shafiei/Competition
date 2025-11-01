@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "ورود مدیر";
+}
+
+<div class="card mx-auto shadow p-4 mt-5" style="max-width:400px; background-color:#90e0ef;">
+    <h4 class="text-center mb-3" style="color:#03045e;">ورود به پنل مدیریت</h4>
+
+    <form asp-action="Login" method="post">
+        <div class="mb-3">
+            <label class="form-label">نام کاربری</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">رمز عبور</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn w-100" style="background-color:#0077b6; color:white;">ورود</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var error = '@TempData["Error"]';
+            if (error) {
+                Swal.fire({
+                    title: 'خطا!',
+                    text: error,
+                    icon: 'error',
+                    confirmButtonText: 'باشه',
+                    confirmButtonColor: '#0077b6'
+                });
+            }
+        });
+    </script>
+}

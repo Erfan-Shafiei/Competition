@@ -1,0 +1,45 @@
+﻿@model Competition.Models.Registrant
+@{
+    ViewData["Title"] = "صفحه اصلی";
+}
+
+<div class="card mx-auto shadow p-4" style="max-width:500px; background-color:#ade8f4;">
+    <h4 class="text-center mb-3" style="color:#03045e;">ثبت‌نام در مسابقات انفرادی</h4>
+
+    <form asp-action="Register" method="post">
+        <div class="mb-3">
+            <label class="form-label">نام</label>
+            <input asp-for="FirstName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">نام خانوادگی</label>
+            <input asp-for="LastName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">کد ملی</label>
+            <input asp-for="NationalCode" class="form-control" pattern="[0-9]{10}" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">شماره موبایل</label>
+            <input asp-for="Phone" class="form-control" pattern="09[0-9]{9}" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100" style="background-color:#0077b6;">تأیید</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var success = '@TempData["Success"]';
+            if (success) {
+                Swal.fire({
+                    title: 'موفق!',
+                    text: success,
+                    icon: 'success',
+                    confirmButtonText: 'باشه',
+                    confirmButtonColor: '#0077b6'
+                });
+            }
+        });
+    </script>
+}

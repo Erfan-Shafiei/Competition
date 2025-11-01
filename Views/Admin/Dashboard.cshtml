@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Competition.Models.Registrant>
+@{
+    ViewData["Title"] = "پنل مدیر";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 style="color:#03045e;">لیست افراد ثبت‌نام‌شده</h4>
+    <div>
+        <a href="@Url.Action("ExportExcel", "Admin")" class="btn btn-success">📥 خروجی اکسل</a>
+        <a href="@Url.Action("Logout", "Admin")" class="btn btn-danger">خروج</a>
+    </div>
+</div>
+
+<table class="table table-striped table-bordered table-hover shadow-sm">
+    <thead class="text-white" style="background-color:#0077b6;">
+        <tr class="text-center">
+            <th>ردیف</th>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>کد ملی</th>
+            <th>شماره موبایل</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int i = 1;
+            foreach (var item in Model)
+            {
+                <tr class="text-center">
+                    <td>@i</td>
+                    <td>@item.FirstName</td>
+                    <td>@item.LastName</td>
+                    <td>@item.NationalCode</td>
+                    <td>@item.Phone</td>
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-danger">هیچ ثبت‌نامی وجود ندارد</td>
+            </tr>
+        }
+    </tbody>
+</table>
